@@ -45,16 +45,16 @@ Windows-сборка **портативная**: распаковать в лю�
 
 | Платформа | Версия исходников | Дата тега | Доступная сборка |
 |---|---|---|---|
-| Windows | [Telegram Desktop 7.4.6](https://github.com/telegramdesktop/tdesktop/releases/tag/v7.4.6) | 23 ноября 2026 | [7.3.1](https://github.com/upsoftt/telegram-team/releases/tag/v7.3.1) |
+| Windows | [Telegram Desktop 7.4.7](https://github.com/telegramdesktop/tdesktop/releases/tag/v7.4.7) | 26 ноября 2026 | [7.3.1](https://github.com/upsoftt/telegram-team/releases/tag/v7.3.1) |
 | iPhone | [Telegram for iOS 13.2](https://github.com/TelegramMessenger/Telegram-iOS/commit/24638bc69bd083981b178dd1e7f921eebbf7fc46) | 2 ноября 2026 | Публичная бета на Telegram 12.9.2 |
 
-В Desktop 7.4.6 появились черновики и публикация историй, HTML-виджеты в изолированном
-процессе, операции с подарками в блокчейне из раздела «Деньги» и предпросмотр историй
-в ботах. В исходниках iOS 13.2 появились нативная среда выполнения виджетов в сообщениях
+В Desktop 7.4.7 добавили музыку в истории и отмену загрузки из списка историй,
+улучшили отображение текста на Windows и исправили сбои. В исходниках iOS 13.2
+появились нативная среда выполнения виджетов в сообщениях
 и доработки редактора форматированного текста, уведомлений и расширения Siri.
 [Изменения в исходниках iOS 13.2](https://github.com/TelegramMessenger/Telegram-iOS/compare/release-13.1.2...release-13.2)
 
-Актуальные патчи лежат в `patches/desktop/v7.4.6`, `patches/tgcalls` и
+Актуальные патчи лежат в `patches/desktop/v7.4.7`, `patches/tgcalls` и
 `patches/ios/release-13.2`. Вариант для Intel Mac дополнительно использует
 `patches/ios/intel/release-13.2`. Исходники публичной iPhone-беты на 12.9.2 доступны
 в каталоге `patches/ios` коммита `a956604`.
@@ -63,7 +63,7 @@ Windows-сборка **портативная**: распаковать в лю�
 
 Подробный разбор — [`docs/changes.md`](docs/changes.md). Коротко:
 
-### Windows (поверх тега `v7.4.6`)
+### Windows (поверх тега `v7.4.7`)
 
 | Файл | Что меняется |
 |---|---|
@@ -138,9 +138,9 @@ scripts/mac/run-build.sh <номер сборки>
 компилятора: патчи должны лечь на чистый тег апстрима без единого конфликта.
 
 ```sh
-git clone --depth 1 --branch v7.4.6 https://github.com/telegramdesktop/tdesktop.git
+git clone --depth 1 --branch v7.4.7 https://github.com/telegramdesktop/tdesktop.git
 cd tdesktop
-git am --keep-cr ../telegram-team/patches/desktop/v7.4.6/*.patch
+git am --keep-cr ../telegram-team/patches/desktop/v7.4.7/*.patch
 git submodule update --init --depth 1 Telegram/ThirdParty/tgcalls
 git -C Telegram/ThirdParty/tgcalls apply --check "$PWD"/../telegram-team/patches/tgcalls/*.patch
 cd ..
@@ -180,7 +180,7 @@ account limit is 20 on Windows and 50 on iPhone. A `tgteam://…&account=<user i
 to the given account before opening a chat or message. An admin can forward and save posts from
 their own copy-protected channel. Confirmation codes can be copied from notifications.
 
-The latest source patches are based on **Telegram Desktop 7.4.6** (23 November
+The latest source patches are based on **Telegram Desktop 7.4.7** (26 November
 2026) and **Telegram for iOS 13.2** (2 November 2026). The public Windows download
 is based on 7.3.1, and the public iPhone beta is based on 12.9.2.
 

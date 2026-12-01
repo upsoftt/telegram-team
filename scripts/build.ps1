@@ -24,7 +24,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Tag = 'v7.4.6',
+    [string]$Tag = 'v7.4.7',
     [string]$Root = 'D:\Build\TelegramTeam',
     [string]$InstallPath = 'D:\Apps\TelegramTeam',
     [switch]$Sources,
@@ -292,7 +292,7 @@ if ($Prepare) {
     $prepareScript = Join-Path $sourcePath 'Telegram\build\prepare\win.bat'
     # Апстрим обновляет каталог patches первым этапом. Устанавливаем его
     # до локальных исправлений, чтобы полный проход их не затёр.
-    if ($Tag -eq 'v7.4.6') {
+    if ($Tag -in 'v7.4.6', 'v7.4.7') {
         Invoke-InBuildEnvironment $Root "`"$prepareScript`" silent patches"
     }
     Repair-LibvpxDebugAssembly
@@ -306,7 +306,7 @@ if ($Prepare) {
 }
 
 if ($Configure) {
-    if ($Tag -eq 'v7.4.6') { Apply-CallProxyPatch }
+    if ($Tag -in 'v7.4.6', 'v7.4.7') { Apply-CallProxyPatch }
     if ($qtArgument) { Repair-QtVulkanLink }
     $credentials = Get-TelegramCredentials
     Write-Step 'Настраиваю проект'
@@ -343,7 +343,7 @@ set(TDESKTOP_API_HASH_SCRAMBLED "$ENV{TGTEAM_BUILD_API_SCRAMBLED}" CACHE STRING 
 }
 
 if ($Build) {
-    if ($Tag -eq 'v7.4.6') { Apply-CallProxyPatch }
+    if ($Tag -in 'v7.4.6', 'v7.4.7') { Apply-CallProxyPatch }
     # По умолчанию MSBuild запускает компилятор на каждое ядро. На двадцати
     # четырёх ядрах это двадцать пять процессов, а каждый под tdesktop берёт
     # три-четыре гигабайта — память кончается, и компилятор падает с C1060
