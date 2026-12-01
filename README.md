@@ -46,17 +46,16 @@ Windows-сборка **портативная**: распаковать в лю�
 | Платформа | Версия исходников | Дата тега | Доступная сборка |
 |---|---|---|---|
 | Windows | [Telegram Desktop 7.4.7](https://github.com/telegramdesktop/tdesktop/releases/tag/v7.4.7) | 26 ноября 2026 | [7.3.1](https://github.com/upsoftt/telegram-team/releases/tag/v7.3.1) |
-| iPhone | [Telegram for iOS 13.2](https://github.com/TelegramMessenger/Telegram-iOS/commit/24638bc69bd083981b178dd1e7f921eebbf7fc46) | 2 ноября 2026 | Публичная бета на Telegram 12.9.2 |
+| iPhone | [Telegram for iOS 13.5](https://github.com/TelegramMessenger/Telegram-iOS/tree/release-13.5) | 30 ноября 2026 | Публичная бета на Telegram 12.9.2 |
 
 В Desktop 7.4.7 добавили музыку в истории и отмену загрузки из списка историй,
-улучшили отображение текста на Windows и исправили сбои. В исходниках iOS 13.2
-появились нативная среда выполнения виджетов в сообщениях
-и доработки редактора форматированного текста, уведомлений и расширения Siri.
-[Изменения в исходниках iOS 13.2](https://github.com/TelegramMessenger/Telegram-iOS/compare/release-13.1.2...release-13.2)
+улучшили отображение текста на Windows и исправили сбои. В App Store для iOS 13.5
+указаны исправления ошибок и небольшие улучшения.
+[Изменения в исходниках iOS 13.5](https://github.com/TelegramMessenger/Telegram-iOS/compare/release-13.2...release-13.5)
 
 Актуальные патчи лежат в `patches/desktop/v7.4.7`, `patches/tgcalls` и
-`patches/ios/release-13.2`. Вариант для Intel Mac дополнительно использует
-`patches/ios/intel/release-13.2`. Исходники публичной iPhone-беты на 12.9.2 доступны
+`patches/ios/release-13.5`. Вариант для Intel Mac дополнительно использует
+`patches/ios/intel/release-13.5`. Исходники публичной iPhone-беты на 12.9.2 доступны
 в каталоге `patches/ios` коммита `a956604`.
 
 ## Что именно изменено
@@ -79,7 +78,7 @@ Windows-сборка **портативная**: распаковать в лю�
 | `data_peer.*`, `history_item.*`, `api/api_protected_copy.*` и проверки кнопок | администратор канала или группы с запретом копирования может сохранять, копировать и пересылать посты; пересылка идёт копией, потому что сервер защищённую пересылку отклоняет |
 | `window/notifications_manager*`, `platform/win/notifications_manager_win.cpp` | код подтверждения копируется кнопкой прямо из уведомления, чат не открывается |
 
-### iPhone (поверх тега `release-13.2`)
+### iPhone (поверх тега `release-13.5`)
 
 | Файл | Что меняется |
 |---|---|
@@ -144,9 +143,9 @@ git am --keep-cr ../telegram-team/patches/desktop/v7.4.7/*.patch
 git submodule update --init --depth 1 Telegram/ThirdParty/tgcalls
 git -C Telegram/ThirdParty/tgcalls apply --check "$PWD"/../telegram-team/patches/tgcalls/*.patch
 cd ..
-git clone --depth 1 --branch release-13.2 https://github.com/TelegramMessenger/Telegram-iOS.git
+git clone --depth 1 --branch release-13.5 https://github.com/TelegramMessenger/Telegram-iOS.git
 cd Telegram-iOS
-git am --keep-cr ../telegram-team/patches/ios/release-13.2/*.patch
+git am --keep-cr ../telegram-team/patches/ios/release-13.5/*.patch
 ```
 
 Флаг `--keep-cr` обязателен, а `.gitattributes` в этом репозитории помечает `*.patch`
@@ -181,7 +180,7 @@ to the given account before opening a chat or message. An admin can forward and 
 their own copy-protected channel. Confirmation codes can be copied from notifications.
 
 The latest source patches are based on **Telegram Desktop 7.4.7** (26 November
-2026) and **Telegram for iOS 13.2** (2 November 2026). The public Windows download
+2026) and **Telegram for iOS 13.5** (30 November 2026). The public Windows download
 is based on 7.3.1, and the public iPhone beta is based on 12.9.2.
 
 Telegram Desktop is GPLv3 (with the OpenSSL exception), Telegram-iOS is GPLv2; both allow
