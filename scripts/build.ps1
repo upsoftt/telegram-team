@@ -377,11 +377,11 @@ if ($Build) {
 }
 
 if ($Deploy) {
+    . (Join-Path $scriptRoot 'windows-release.ps1')
     $binary = Get-ChildItem (Join-Path $sourcePath 'out') -Filter 'TelegramTeam.exe' -Recurse -ErrorAction SilentlyContinue |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (-not $binary) { throw 'Собранный TelegramTeam.exe не найден.' }
-    New-Item -ItemType Directory -Force $InstallPath | Out-Null
-    Copy-Item $binary.FullName (Join-Path $InstallPath 'TelegramTeam.exe') -Force
+    Copy-TelegramWindowsReleaseFiles (Get-TelegramWindowsReleaseFiles $binary) $InstallPath
     Write-Step "Клиент выложен: $(Join-Path $InstallPath 'TelegramTeam.exe')"
     Write-Step 'Первый запуск: войти в аккаунты по QR-коду, схемы tg:// и tgteam:// клиент запишет за собой сам'
 }

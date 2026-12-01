@@ -21,8 +21,10 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'windows-release.ps1')
 
 if (-not (Test-Path $Exe)) { throw "Программа не найдена: $Exe" }
+$releaseFiles = Get-TelegramWindowsReleaseFiles (Get-Item -LiteralPath $Exe)
 
 $version = (Get-Item $Exe).VersionInfo.ProductVersion
 if ([string]::IsNullOrWhiteSpace($version)) { $version = (Get-Item $Exe).VersionInfo.FileVersion }
@@ -48,7 +50,7 @@ $stage = Join-Path $OutDir "stage-$version"
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force $stage | Out-Null
 
-Copy-Item $Exe (Join-Path $stage 'TelegramTeam.exe')
+Copy-TelegramWindowsReleaseFiles $releaseFiles $stage
 
 $readme = @"
 Telegram Team $version
@@ -80,7 +82,8 @@ Telegram Team $version
 
 Обновление
 ----------
-Заменить TelegramTeam.exe на новый. Папку tdata не трогать - в ней аккаунты.
+Распаковать новый архив в папку программы поверх старых файлов.
+Данные аккаунтов находятся в папке tdata.
 
 Исходный код и описание всех правок
 -----------------------------------
